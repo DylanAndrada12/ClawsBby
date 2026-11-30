@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Claws Bby | Mi tarjeta de sellos</title>
+    <meta name="description" content="Tu tarjeta de sellos de Claws Bby: cada visita pinta una uña y con las 10 tenés 50% de descuento.">
+    <meta name="theme-color" content="#1e1418">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="imagenes/app/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Claws Bby">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="icon" type="image/png" href="imagenes/logoclaws.png">
+    <link rel="stylesheet" href="styles/claws.css?v=7">
+    <link rel="stylesheet" href="styles/app.css?v=1">
+</head>
+
+<body data-nav-solida="1">
+
+    <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+    <header class="nav" id="nav">
+        <a href="index.html" class="nav-logo" aria-label="Claws Bby, inicio">
+            <span class="nav-logo-firma">Claws bby</span>
+            <span class="nav-logo-sub">Manicuría a tu gusto</span>
+        </a>
+
+        <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <a href="trabajos.html">Trabajos</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="sobre-mi.html">Sobre mí</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="mi-tarjeta.html" class="nav-tarjeta" aria-current="page">Mi tarjeta</a>
+            <a href="registrar-turno.html" class="nav-cta">Reservar turno</a>
+        </nav>
+
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span>
+        </button>
+    </header>
+
+    <main id="contenido" class="app">
+        <div class="app-fondo" aria-hidden="true"></div>
+
+        <!-- Cargando -->
+        <section class="vista" id="vista-cargando" aria-live="polite">
+            <div class="cargando"><span></span><span></span><span></span></div>
+            <p class="vista-nota">Buscando tu tarjeta…</p>
+        </section>
+
+        <!-- Falta configurar Firebase -->
+        <section class="vista" id="vista-config" hidden>
+            <div class="aviso-caja">
+                <h1>La tarjeta de sellos está <em>por llegar</em></h1>
+                <p>Todavía estamos terminando de prepararla. Mientras tanto podés reservar tu turno por WhatsApp.</p>
+                <div class="aviso-acciones">
+                    <a class="boton boton-relleno" href="registrar-turno.html">Reservar turno</a>
+                    <a class="boton boton-linea" href="mi-tarjeta.html?demo=6">Ver cómo va a ser</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ingreso / registro -->
+        <section class="vista vista-ingreso" id="vista-ingreso" hidden>
+            <div class="ingreso-texto">
+                <h1>Cada visita <em>pinta una uña</em></h1>
+                <p>Creá tu cuenta y llevá tu tarjeta de sellos en el celu. Cuando completes las dos manos, tu próxima sesión tiene <strong>50% de descuento</strong>.</p>
+                <ol class="como-funciona">
+                    <li><b>Mostrás tu QR</b> cuando venís al turno.</li>
+                    <li><b>Evi lo escanea</b> y se pinta la uña siguiente.</li>
+                    <li><b>Con las 10 uñas</b> tenés 50% off en la próxima.</li>
+                </ol>
+                <div class="manos manos-muestra" aria-hidden="true" id="manos-muestra"></div>
+            </div>
+
+            <div class="tarjeta-form ingreso-form">
+                <div class="pestanas" role="tablist" aria-label="Ingresar o crear cuenta">
+                    <button type="button" role="tab" id="tab-ingresar" aria-selected="true" aria-controls="form-ingresar">Ya tengo cuenta</button>
+                    <button type="button" role="tab" id="tab-registrar" aria-selected="false" aria-controls="form-registrar">Soy nueva</button>
+                </div>
+
+                <form id="form-ingresar" role="tabpanel" aria-labelledby="tab-ingresar" novalidate>
+                    <div class="campo">
+                        <label for="ing-email">Email</label>
+                        <input id="ing-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+                    </div>
+                    <div class="campo">
+                        <label for="ing-clave">Contraseña</label>
+                        <input id="ing-clave" name="clave" type="password" autocomplete="current-password" required>
+                    </div>
+                    <p class="form-error" role="alert"></p>
+                    <button type="submit" class="boton boton-relleno boton-ancho">Ingresar</button>
+                    <button type="button" class="enlace-chico" id="olvide">Me olvidé la contraseña</button>
+                </form>
+
+                <form id="form-registrar" role="tabpanel" aria-labelledby="tab-registrar" novalidate hidden>
+                    <div class="campo">
+                        <label for="reg-nombre">Tu nombre</label>
+                        <input id="reg-nombre" name="nombre" type="text" autocomplete="given-name" required maxlength="60">
+                    </div>
+                    <div class="campo">
+                        <label for="reg-telefono">WhatsApp <span class="opcional">(opcional)</span></label>
+                        <input id="reg-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="11 5555 5555">
+                    </div>
+                    <div class="campo">
+                        <label for="reg-email">Email</label>
+                        <input id="reg-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+                    </div>
+                    <div class="campo">
+                        <label for="reg-clave">Contraseña</label>
+                        <input id="reg-clave" name="clave" type="password" autocomplete="new-password" minlength="6" required>
+                        <span class="ayuda">Mínimo 6 caracteres.</span>
+                    </div>
+                    <p class="form-error" role="alert"></p>
+                    <button type="submit" class="boton boton-relleno boton-ancho">Crear mi tarjeta</button>
+                </form>
+
+                <div class="separador"><span>o</span></div>
+                <button type="button" class="boton boton-linea boton-ancho" id="con-google"><i class="fa-brands fa-google" aria-hidden="true"></i> Seguir con Google</button>
+            </div>
+        </section>
+
+        <!-- La tarjeta -->
+        <section class="vista vista-tarjeta" id="vista-tarjeta" hidden>
+            <p class="aviso-demo" id="aviso-demo" hidden>Vista de prueba: así se ve la tarjeta. Los sellos no son reales.</p>
+
+            <div class="saludo">
+                <h1>Hola, <span id="nombre-clienta">linda</span></h1>
+                <p id="estado-tarjeta">Cargando tus sellos…</p>
+            </div>
+
+            <div class="tarjeta-sellos" id="tarjeta-sellos">
+                <div class="ts-giro">
+                    <!-- Frente: las dos manos -->
+                    <div class="ts-cara ts-frente" id="ts-frente">
+                        <div class="ts-cabeza">
+                            <span class="ts-firma">Claws bby</span>
+                            <span class="ts-cuenta"><b id="sellos-num">0</b> de <span id="sellos-total">10</span></span>
+                        </div>
+                        <div class="manos" id="manos" role="img" aria-label="0 de 10 uñas pintadas"></div>
+                        <p class="ts-premio" id="ts-premio">La décima uña es tu <strong>50% off</strong></p>
+                    </div>
+                    <!-- Dorso: el QR -->
+                    <div class="ts-cara ts-dorso" id="ts-dorso" aria-hidden="true">
+                        <div class="qr-marco" id="qr"></div>
+                        <p class="qr-texto">Mostráselo a Evi en tu turno</p>
+                        <p class="qr-codigo" id="qr-codigo"></p>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="boton boton-relleno boton-girar" id="girar" aria-controls="tarjeta-sellos" aria-pressed="false">
+                <i class="fa-solid fa-qrcode" aria-hidden="true"></i> <span>Mostrar mi QR</span>
+            </button>
+
+            <div class="paneles">
+                <div class="panel">
+                    <span class="panel-icono"><i class="fa-regular fa-bell" aria-hidden="true"></i></span>
+                    <div class="panel-texto">
+                        <strong>Avisos para volver</strong>
+                        <small id="avisos-texto">Te aviso a los 20 y a los 25 días de tu último turno.</small>
+                    </div>
+                    <button type="button" class="boton boton-chico boton-linea" id="avisos-boton">Activar</button>
+                </div>
+
+                <div class="panel" id="panel-instalar">
+                    <span class="panel-icono"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></span>
+                    <div class="panel-texto">
+                        <strong>Tenela a mano</strong>
+                        <small data-instalar-ios hidden>En iPhone: tocá <i class="fa-solid fa-arrow-up-from-bracket" aria-label="Compartir"></i> y después “Agregar a inicio”.</small>
+                        <small class="solo-sin-ios">Instalá la app y abrí tu tarjeta con un toque.</small>
+                    </div>
+                    <button type="button" class="boton boton-chico boton-linea" data-instalar hidden>Instalar</button>
+                </div>
+
+                <div class="panel">
+                    <span class="panel-icono"><i class="fa-regular fa-calendar" aria-hidden="true"></i></span>
+                    <div class="panel-texto">
+                        <strong>Tu último turno</strong>
+                        <small id="ultima-visita">Todavía no tenés sellos.</small>
+                    </div>
+                    <a class="boton boton-chico boton-linea" href="registrar-turno.html">Reservar</a>
+                </div>
+
+                <a class="panel panel-admin" id="panel-admin" href="admin.html" hidden>
+                    <span class="panel-icono"><i class="fa-solid fa-camera" aria-hidden="true"></i></span>
+                    <div class="panel-texto">
+                        <strong>Modo Evi</strong>
+                        <small>Escanear QR y sumar sellos</small>
+                    </div>
+                    <span class="canal-flecha" aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <button type="button" class="enlace-chico" id="salir">Cerrar sesión</button>
+        </section>
+
+        <div class="tostada" id="tostada" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="js/config.js?v=1"></script>
+    <script src="js/vendor/qrcode.js"></script>
+    <script src="js/comun.js?v=7" defer></script>
+    <script src="js/pwa.js?v=1" defer></script>
+    <script type="module" src="js/tarjeta.js?v=1"></script>
+</body>
+</html>

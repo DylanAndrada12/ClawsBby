@@ -1,0 +1,512 @@
+/* =========================================================
+   Claws Bby · App: tarjeta de sellos, ingreso y modo Evi
+   Usa los mismos tokens de claws.css ("Noche glam + neón").
+   ========================================================= */
+
+.sr-solo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+[hidden] { display: none !important; }
+
+.app {
+    position: relative;
+    padding: calc(var(--nav-alto) + clamp(28px, 5vw, 64px)) clamp(20px, 5vw, 64px) calc(64px + env(safe-area-inset-bottom));
+    overflow: hidden;
+}
+
+.app-fondo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse 50% 40% at 50% 18%, rgba(255, 45, 149, 0.16), transparent 70%),
+        linear-gradient(180deg, var(--blush) 0%, var(--crema) 70%);
+}
+
+.vista { width: min(var(--ancho), 100%); margin-inline: auto; }
+.vista-nota { text-align: center; color: var(--tinta-suave); margin-top: 18px; }
+
+.boton-ancho { width: 100%; }
+
+.enlace-chico {
+    display: block;
+    margin: 18px auto 0;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 0.88rem;
+    color: var(--tinta-suave);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.enlace-chico:hover { color: var(--rosa-hondo); }
+
+/* ---------- Cargando ---------- */
+#vista-cargando { padding: 18vh 0; }
+.cargando { display: flex; justify-content: center; gap: 10px; }
+.cargando span {
+    width: 14px;
+    height: 20px;
+    border-radius: 50% 50% 42% 42% / 60% 60% 40% 40%;
+    background: var(--rosa-brillo);
+    box-shadow: 0 0 12px rgba(255, 45, 149, 0.7);
+    animation: latido 1.2s var(--ease-seda) infinite;
+}
+.cargando span:nth-child(2) { animation-delay: 0.15s; }
+.cargando span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes latido { 0%, 100% { opacity: 0.25; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1); } }
+
+/* ---------- Avisos de pantalla completa ---------- */
+.aviso-caja { max-width: 560px; margin: 10vh auto; text-align: center; }
+.aviso-caja h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); margin-bottom: 18px; }
+.aviso-caja p { color: var(--tinta-suave); }
+.aviso-acciones { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+
+/* =========================================================
+   UÑAS (los sellos)
+   ========================================================= */
+
+.manos {
+    --una-w: clamp(22px, 5.8vw, 40px);
+    display: flex;
+    justify-content: center;
+    gap: clamp(14px, 4.5vw, 36px);
+}
+
+.mano { display: flex; align-items: flex-start; gap: calc(var(--una-w) * 0.22); }
+
+.una {
+    position: relative;
+    width: var(--una-w);
+    height: calc(var(--una-w) * 1.62);
+    border-radius: 50% 50% 44% 44% / 74% 74% 26% 26%;
+    border: 1.5px dashed rgba(245, 230, 224, 0.32);
+    display: grid;
+    place-items: center;
+    transition: background 0.5s var(--ease-seda), border-color 0.5s, box-shadow 0.5s;
+}
+
+.una { margin-top: var(--alto, 0px); }
+.una.pulgar { width: calc(var(--una-w) * 1.12); }
+
+.una small {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--oro);
+}
+
+.una.premio { border-color: rgba(212, 175, 122, 0.75); border-style: solid; }
+
+.una.pintada {
+    border: 0;
+    background:
+        radial-gradient(ellipse 14% 26% at 32% 34%, rgba(255, 255, 255, 0.8), transparent 70%),
+        radial-gradient(ellipse 60% 12% at 50% 98%, rgba(255, 255, 255, 0.35), transparent 70%),
+        linear-gradient(165deg, #ff9cc9 0%, var(--rosa-brillo) 45%, #c4146b 100%);
+    box-shadow: 0 0 0 1px rgba(255, 79, 163, 0.5), 0 0 16px rgba(255, 45, 149, 0.45);
+}
+
+.una.pintada small { color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+
+.una.premio.pintada {
+    background:
+        radial-gradient(ellipse 14% 26% at 32% 34%, rgba(255, 255, 255, 0.85), transparent 70%),
+        linear-gradient(165deg, #f6dcb0 0%, var(--oro) 50%, #9c7744 100%);
+    box-shadow: 0 0 0 1px rgba(212, 175, 122, 0.7), 0 0 20px rgba(212, 175, 122, 0.55);
+}
+.una.premio.pintada small { color: #3a2410; text-shadow: none; }
+
+.una.recien { animation: pintar 1s var(--ease-seda) both; }
+@keyframes pintar {
+    0% { transform: scale(0.6) rotate(-8deg); filter: brightness(2); }
+    60% { transform: scale(1.18); }
+    100% { transform: none; filter: none; }
+}
+
+.manos-chicas { --una-w: clamp(18px, 5vw, 26px); gap: clamp(12px, 4vw, 22px); }
+.manos-chicas .una small { font-size: 0.5rem; }
+
+/* =========================================================
+   INGRESO
+   ========================================================= */
+
+.vista-ingreso {
+    display: grid;
+    grid-template-columns: 1fr minmax(320px, 440px);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+    min-height: calc(100svh - var(--nav-alto) - 140px);
+}
+
+.ingreso-texto h1 { font-size: clamp(2.6rem, 5.4vw, 4.6rem); margin-bottom: 20px; }
+.ingreso-texto h1 em { display: block; }
+.ingreso-texto > p { max-width: 44ch; color: var(--tinta-suave); font-size: 1.05rem; }
+.ingreso-texto strong { color: var(--tinta); font-weight: 600; }
+
+.como-funciona { list-style: none; counter-reset: paso; display: grid; gap: 12px; margin: 30px 0 36px; }
+.como-funciona li { counter-increment: paso; position: relative; padding-left: 2.1rem; color: var(--tinta-suave); }
+.como-funciona li::before {
+    content: counter(paso);
+    position: absolute;
+    left: 0;
+    top: -0.25rem;
+    font-family: var(--f-firma);
+    font-size: 1.9rem;
+    line-height: 1;
+    color: var(--rosa-brillo);
+    min-width: 1ch;
+}
+.como-funciona b { color: var(--tinta); font-weight: 600; }
+
+.manos-muestra { justify-content: flex-start; --una-w: 30px; opacity: 0.9; }
+
+.ingreso-form { display: grid; gap: 16px; }
+.ingreso-form form { display: grid; gap: 16px; }
+
+.pestanas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--crema);
+    border: 1px solid var(--linea);
+    margin-bottom: 6px;
+}
+
+.pestanas button {
+    min-height: 44px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--tinta-suave);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.pestanas button[aria-selected="true"] { background: var(--tinta); color: var(--crema); }
+
+.opcional { font-weight: 400; color: var(--tinta-suave); letter-spacing: 0; }
+
+.form-error { min-height: 1.3em; font-size: 0.88rem; color: #ff8a9c; }
+.form-error:empty { min-height: 0; }
+
+.separador { display: flex; align-items: center; gap: 14px; color: var(--tinta-suave); font-size: 0.82rem; }
+.separador::before, .separador::after { content: ""; flex: 1; height: 1px; background: var(--linea); }
+
+/* =========================================================
+   LA TARJETA
+   ========================================================= */
+
+.vista-tarjeta { max-width: 560px; }
+
+.aviso-demo {
+    margin-bottom: 18px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: rgba(212, 175, 122, 0.12);
+    border: 1px solid rgba(212, 175, 122, 0.35);
+    color: var(--oro);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.saludo { text-align: center; margin-bottom: 26px; }
+.saludo h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); }
+.saludo h1 span { font-family: var(--f-firma); font-weight: 400; color: var(--rosa-hondo); font-size: 1.15em; }
+.saludo p { color: var(--tinta-suave); max-width: 40ch; margin: 8px auto 0; }
+.saludo strong { color: var(--tinta); }
+
+.tarjeta-sellos {
+    perspective: 1400px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ts-giro {
+    position: relative;
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 0.9s var(--ease-seda);
+}
+
+.tarjeta-sellos.girada .ts-giro { transform: rotateY(180deg); }
+
+.ts-cara {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 28px;
+    padding: clamp(22px, 5vw, 34px);
+    aspect-ratio: 1.58;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.ts-frente {
+    background:
+        radial-gradient(ellipse 70% 60% at 85% 0%, rgba(255, 45, 149, 0.22), transparent 70%),
+        radial-gradient(ellipse 50% 50% at 0% 100%, rgba(212, 175, 122, 0.14), transparent 70%),
+        linear-gradient(160deg, #3a2430 0%, #251820 100%);
+    box-shadow: var(--glow-caja), 0 40px 70px -30px rgba(0, 0, 0, 0.7);
+}
+
+/* brillo de esmalte que cruza la tarjeta */
+.ts-frente::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.08) 45%, transparent 60%);
+    pointer-events: none;
+}
+
+.ts-cabeza { display: flex; justify-content: space-between; align-items: baseline; }
+.ts-firma { font-family: var(--f-firma); font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1; text-shadow: var(--glow-neon); color: #ffe3ef; }
+.ts-cuenta { font-family: var(--f-display); font-size: 1.05rem; color: var(--tinta-suave); font-variant-numeric: lining-nums; }
+.ts-cuenta b { font-size: 2rem; font-weight: 500; color: var(--tinta); }
+
+.ts-frente .manos { margin: 10px 0 4px; }
+
+.ts-premio { font-size: 0.86rem; color: var(--tinta-suave); text-align: center; }
+.ts-premio strong { color: var(--oro); font-weight: 600; }
+
+.tarjeta-sellos.completa .ts-frente {
+    box-shadow: 0 0 0 1px rgba(212, 175, 122, 0.7), 0 0 30px rgba(212, 175, 122, 0.35), 0 40px 70px -30px rgba(0, 0, 0, 0.7);
+}
+
+.ts-dorso {
+    transform: rotateY(180deg);
+    background: #fdf4f7;
+    color: #1e1418;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 0 0 1px rgba(255, 79, 163, 0.5), 0 40px 70px -30px rgba(0, 0, 0, 0.7);
+}
+
+.qr-marco { width: min(54%, 200px); aspect-ratio: 1; }
+.qr-marco svg { width: 100%; height: 100%; display: block; }
+.qr-marco svg path { fill: #1e1418; }
+.qr-texto { font-family: var(--f-display); font-style: italic; font-size: 1.15rem; }
+.qr-codigo { font-size: 0.74rem; letter-spacing: 0.12em; color: #7a5d66; }
+
+.boton-girar { display: flex; width: min(320px, 100%); margin: 24px auto 34px; }
+
+.paneles { display: grid; gap: 12px; }
+
+.panel {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    border-radius: 22px;
+    background: var(--superficie-trans);
+    border: 1px solid var(--linea);
+    text-decoration: none;
+}
+
+.panel-icono {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--blush-2);
+    color: var(--rosa-hondo);
+}
+
+.panel-texto { flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.panel-texto small { color: var(--tinta-suave); font-size: 0.84rem; }
+.panel .boton { flex: none; }
+
+.panel-admin { border-color: rgba(212, 175, 122, 0.4); }
+.panel-admin .panel-icono { color: var(--oro); }
+
+/* ---------- Tostada ---------- */
+.tostada {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    z-index: 80;
+    max-width: calc(100% - 32px);
+    width: max-content;
+    padding: 14px 22px;
+    border-radius: 20px;
+    text-align: center;
+    background: var(--tinta);
+    color: var(--crema);
+    font-weight: 500;
+    font-size: 0.92rem;
+    box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.6);
+    transform: translate(-50%, 140%);
+    opacity: 0;
+    transition: transform 0.5s var(--ease-seda), opacity 0.5s;
+    pointer-events: none;
+}
+.tostada:empty { display: none; }
+.tostada.visible { transform: translate(-50%, 0); opacity: 1; }
+
+/* =========================================================
+   MODO EVI (admin)
+   ========================================================= */
+
+.admin-cabeza { margin-bottom: 32px; }
+.admin-cabeza h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+.admin-cabeza p { color: var(--tinta-suave); max-width: 56ch; margin-top: 8px; }
+
+.admin-grid { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: clamp(24px, 4vw, 48px); align-items: start; }
+.admin-grid > * { min-width: 0; }
+
+.admin-escaner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; position: sticky; top: calc(var(--nav-alto) + 16px); }
+
+.lector-marco {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--superficie);
+    border: 1px solid var(--linea);
+}
+.lector-marco.activo { box-shadow: var(--glow-caja); }
+#lector { width: 100%; height: 100%; }
+#lector video { width: 100% !important; height: 100% !important; object-fit: cover; }
+
+.lector-vacio {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    color: var(--tinta-suave);
+    pointer-events: none;
+}
+.lector-vacio i { font-size: 3rem; color: var(--rosa-hondo); opacity: 0.6; }
+.lector-marco.activo .lector-vacio { display: none; }
+
+.resultado {
+    display: grid;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 24px;
+    background: var(--superficie);
+    border: 1px solid rgba(255, 79, 163, 0.45);
+    animation: aparecer 0.5s var(--ease-seda);
+}
+.resultado-cabeza { display: flex; justify-content: space-between; gap: 12px; }
+.resultado-nombre { font-family: var(--f-display); font-size: 1.7rem; line-height: 1.1; }
+.resultado-dato { color: var(--tinta-suave); font-size: 0.88rem; }
+.resultado-cerrar { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid var(--linea); }
+.resultado-alerta { padding: 10px 14px; border-radius: 14px; background: rgba(212, 175, 122, 0.12); color: var(--oro); font-size: 0.86rem; }
+
+.admin-lista { display: grid; gap: 14px; }
+.lista-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lista-cabeza h2 { font-size: 2rem; }
+.lista-leyenda { font-size: 0.82rem; color: var(--tinta-suave); }
+
+.clientas { list-style: none; display: grid; gap: 8px; }
+
+.clienta {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: "nombre sellos chip" "dato sellos chip";
+    align-items: center;
+    column-gap: 14px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    background: var(--superficie-trans);
+    border: 1px solid var(--linea);
+    text-align: left;
+    transition: border-color 0.3s;
+}
+.clienta:hover { border-color: rgba(255, 79, 163, 0.6); }
+.clienta-nombre { grid-area: nombre; font-weight: 600; }
+.clienta-dato { grid-area: dato; font-size: 0.8rem; color: var(--tinta-suave); }
+.clienta-sellos { grid-area: sellos; font-family: var(--f-display); color: var(--tinta-suave); font-variant-numeric: lining-nums; }
+.clienta-sellos b { font-size: 1.5rem; font-weight: 500; color: var(--tinta); }
+.clienta .chip { grid-area: chip; }
+.clientas-vacio { color: var(--tinta-suave); padding: 24px 0; }
+
+.chip { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; white-space: nowrap; }
+.chip-20 { background: rgba(212, 175, 122, 0.16); color: var(--oro); }
+.chip-25 { background: rgba(255, 45, 149, 0.18); color: var(--rosa-hondo); }
+
+/* =========================================================
+   INICIO · acceso a la tarjeta
+   ========================================================= */
+
+.acceso-tarjeta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 22px;
+    padding: 10px 18px 10px 12px;
+    border-radius: 20px;
+    background: var(--superficie-trans);
+    border: 1px solid rgba(255, 79, 163, 0.35);
+    text-decoration: none;
+    text-align: left;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.acceso-tarjeta:hover { border-color: var(--rosa-brillo); box-shadow: var(--glow-caja); }
+.acceso-tarjeta .manos { --una-w: 11px; gap: 7px; }
+.acceso-tarjeta .mano { gap: 2px; }
+.acceso-tarjeta .una { border-width: 1px; margin-top: calc(var(--alto, 0px) * 0.3); }
+.acceso-tarjeta .una small { display: none; }
+.acceso-texto { display: flex; flex-direction: column; line-height: 1.3; font-size: 0.86rem; }
+.acceso-texto strong { font-weight: 600; }
+.acceso-texto small { color: var(--tinta-suave); font-size: 0.78rem; }
+
+/* link "Mi tarjeta" del menú */
+.nav-links .nav-tarjeta { color: var(--rosa-hondo); }
+.nav-links .nav-tarjeta::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 11px;
+    margin-right: 7px;
+    border-radius: 50% 50% 44% 44% / 74% 74% 26% 26%;
+    background: var(--rosa-brillo);
+    box-shadow: 0 0 8px rgba(255, 45, 149, 0.8);
+    vertical-align: 0;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .vista-ingreso { grid-template-columns: 1fr; min-height: 0; }
+    .ingreso-texto { text-align: center; }
+    .ingreso-texto > p { margin-inline: auto; }
+    .como-funciona { width: fit-content; margin-inline: auto; text-align: left; }
+    .manos-muestra { display: none; }
+
+    .admin-grid { grid-template-columns: 1fr; }
+    .admin-escaner { position: static; }
+    .lector-marco { max-width: 420px; width: 100%; margin-inline: auto; }
+}
+
+@media (max-width: 480px) {
+    .ts-cara { aspect-ratio: auto; min-height: 250px; gap: 14px; }
+    .panel { flex-wrap: wrap; }
+    .panel .boton { margin-left: 60px; }
+    .clienta { grid-template-columns: 1fr auto; grid-template-areas: "nombre sellos" "dato chip"; row-gap: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ts-giro { transition: none; }
+    .una.recien { animation: none; }
+    .cargando span { animation: none; opacity: 0.8; }
+}
+
+.resultado .boton { height: auto; padding-block: 12px; white-space: normal; text-align: center; }

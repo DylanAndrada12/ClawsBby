@@ -1,0 +1,33 @@
+name: Recordatorios 20 y 25 días
+
+on:
+  schedule:
+    # Todos los días a las 11:00 de Argentina (14:00 UTC)
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+    inputs:
+      prueba_uid:
+        description: "Opcional: UID de una clienta para mandarle solo un aviso de prueba"
+        required: false
+        default: ""
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: recordatorios
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: node enviar.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VAPID_PUBLICA: ${{ secrets.VAPID_PUBLICA }}
+          VAPID_PRIVADA: ${{ secrets.VAPID_PRIVADA }}
+          VAPID_CONTACTO: ${{ secrets.VAPID_CONTACTO }}
+          PRUEBA_UID: ${{ github.event.inputs.prueba_uid }}

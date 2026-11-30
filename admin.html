@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Claws Bby | Modo Evi</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#1e1418">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="imagenes/app/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Claws Bby">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="icon" type="image/png" href="imagenes/logoclaws.png">
+    <link rel="stylesheet" href="styles/claws.css?v=7">
+    <link rel="stylesheet" href="styles/app.css?v=1">
+</head>
+
+<body data-nav-solida="1">
+
+    <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+    <header class="nav" id="nav">
+        <a href="index.html" class="nav-logo" aria-label="Claws Bby, inicio">
+            <span class="nav-logo-firma">Claws bby</span>
+            <span class="nav-logo-sub">Manicuría a tu gusto</span>
+        </a>
+
+        <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <a href="trabajos.html">Trabajos</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="sobre-mi.html">Sobre mí</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="mi-tarjeta.html" class="nav-tarjeta">Mi tarjeta</a>
+            <a href="registrar-turno.html" class="nav-cta">Reservar turno</a>
+        </nav>
+
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span>
+        </button>
+    </header>
+
+    <main id="contenido" class="app app-admin">
+        <div class="app-fondo" aria-hidden="true"></div>
+
+        <section class="vista" id="vista-cargando" aria-live="polite">
+            <div class="cargando"><span></span><span></span><span></span></div>
+            <p class="vista-nota">Abriendo el modo Evi…</p>
+        </section>
+
+        <section class="vista" id="vista-bloqueo" hidden>
+            <div class="aviso-caja">
+                <h1 id="bloqueo-titulo">Ingresá con tu cuenta</h1>
+                <p id="bloqueo-texto">Esta pantalla es solo para Evi. Ingresá con la cuenta administradora desde “Mi tarjeta”.</p>
+                <div class="aviso-acciones">
+                    <a class="boton boton-relleno" href="mi-tarjeta.html">Ir a Mi tarjeta</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="vista vista-admin" id="vista-panel" hidden>
+            <div class="admin-cabeza">
+                <h1>Modo <em>Evi</em></h1>
+                <p>Escaneá el QR de la clienta y pintale la uña que sigue. Cada sello reinicia sus avisos de 20 y 25 días.</p>
+            </div>
+
+            <div class="admin-grid">
+                <div class="admin-escaner">
+                    <div class="lector-marco" id="lector-marco">
+                        <div id="lector"></div>
+                        <div class="lector-vacio" id="lector-vacio">
+                            <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+                            <p>La cámara está apagada</p>
+                        </div>
+                    </div>
+                    <button type="button" class="boton boton-relleno boton-ancho" id="camara"><i class="fa-solid fa-camera" aria-hidden="true"></i> <span>Escanear QR</span></button>
+
+                    <div class="resultado" id="resultado" hidden aria-live="polite">
+                        <div class="resultado-cabeza">
+                            <div>
+                                <p class="resultado-nombre" id="res-nombre"></p>
+                                <p class="resultado-dato" id="res-dato"></p>
+                            </div>
+                            <button type="button" class="resultado-cerrar" id="res-cerrar" aria-label="Cerrar">✕</button>
+                        </div>
+                        <div class="manos manos-chicas" id="res-manos" role="img"></div>
+                        <p class="resultado-alerta" id="res-alerta" hidden></p>
+                        <button type="button" class="boton boton-relleno boton-ancho" id="res-accion"></button>
+                    </div>
+                </div>
+
+                <div class="admin-lista">
+                    <div class="lista-cabeza">
+                        <h2>Clientas</h2>
+                        <button type="button" class="boton boton-chico boton-linea" id="refrescar">Actualizar</button>
+                    </div>
+                    <div class="campo">
+                        <label for="buscar" class="sr-solo">Buscar clienta</label>
+                        <input id="buscar" type="search" placeholder="Buscar por nombre, email o teléfono" autocomplete="off">
+                    </div>
+                    <p class="lista-leyenda"><span class="chip chip-20">20+ días</span> <span class="chip chip-25">25+ días</span> ya recibieron el aviso para volver.</p>
+                    <ul class="clientas" id="clientas"></ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="tostada" id="tostada" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="js/config.js?v=1"></script>
+    <script src="js/vendor/html5-qrcode.min.js"></script>
+    <script src="js/comun.js?v=7" defer></script>
+    <script src="js/pwa.js?v=1" defer></script>
+    <script type="module" src="js/admin.js?v=1"></script>
+</body>
+</html>

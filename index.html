@@ -6,13 +6,19 @@
     <title>Claws Bby | Manicuría a tu gusto · Villa Fiorito</title>
     <meta name="description" content="Claws Bby, manicuría a tu gusto en Villa Fiorito, Lomas de Zamora. Catálogo 3D de diseños, servicios y turnos.">
     <meta name="theme-color" content="#1e1418">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="imagenes/app/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Claws Bby">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Great+Vibes&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="icon" type="image/png" href="imagenes/logoclaws.png">
-    <link rel="stylesheet" href="styles/claws.css?v=6">
+    <link rel="stylesheet" href="styles/claws.css?v=7">
+    <link rel="stylesheet" href="styles/app.css?v=1">
 
     <meta name="google-site-verification" content="ZXdp_35cvwfUtnxA4OKnfTFjsxWeMD-f0pZTL9o2TxY" />
 </head>
@@ -33,6 +39,7 @@
             <a href="servicios.html">Servicios</a>
             <a href="sobre-mi.html">Sobre mí</a>
             <a href="contacto.html">Contacto</a>
+            <a href="mi-tarjeta.html" class="nav-tarjeta">Mi tarjeta</a>
             <a href="registrar-turno.html" class="nav-cta">Reservar turno</a>
         </nav>
 
@@ -62,18 +69,29 @@
         <div class="inicio-texto">
             <p class="kicker">Hola, soy Evi <span aria-hidden="true">♡</span></p>
             <h1>Uñas que hablan <em>de vos</em></h1>
-            <p>Un mini catálogo 3D de mis trabajos reales. Girá la rueda y encontrá tu próximo look.</p>
+            <p>Un mini catálogo 3D de mis trabajos reales. Arrastrá la rueda y encontrá tu próximo look.</p>
             <div class="inicio-acciones">
                 <a href="registrar-turno.html" class="boton boton-relleno">Reservar turno</a>
                 <a href="trabajos.html" class="boton boton-linea">Ver trabajos</a>
             </div>
+            <a href="mi-tarjeta.html" class="acceso-tarjeta">
+                <span class="manos" aria-hidden="true">
+                    <span class="mano">
+                        <span class="una pintada" style="--alto:20px"></span><span class="una pintada" style="--alto:7px"></span><span class="una pintada" style="--alto:0px"></span><span class="una" style="--alto:6px"></span><span class="una pulgar" style="--alto:30px"></span>
+                    </span>
+                </span>
+                <span class="acceso-texto">
+                    <strong>Tu tarjeta de sellos</strong>
+                    <small>Cada visita pinta una uña. Con 10, 50% off.</small>
+                </span>
+            </a>
         </div>
 
         <!--
             Para sumar un diseño al catálogo copiá un bloque <figure class="tarjeta">
             y cambiá el src, el alt, el data-tipo y el data-detalle.
         -->
-        <div class="escena3d" id="escena3d" tabindex="0" role="group" aria-roledescription="carrusel" aria-label="Catálogo 3D de trabajos. Usá las flechas para girarlo.">
+        <div class="escena3d" id="escena3d" tabindex="0" role="group" aria-roledescription="carrusel" aria-label="Catálogo 3D de trabajos. Arrastralo o usá las flechas para girarlo.">
             <div class="carrusel" id="carrusel">
                 <div class="anillo" id="anillo">
                     <figure class="tarjeta" data-tipo="Capping" data-detalle="Rosas con flores y pedrería">
@@ -131,7 +149,7 @@
         </div>
 
         <p class="pista" aria-hidden="true">
-            <span class="pista-desktop"><span class="raton"><span></span></span> Girá la rueda del mouse</span>
+            <span class="pista-desktop"><span class="dedo">⟷</span> Arrastrá para girar</span>
             <span class="pista-movil"><span class="dedo">⟷</span> Deslizá para girar</span>
         </p>
     </main>
@@ -144,7 +162,8 @@
         <p id="visor-texto"></p>
     </dialog>
 
-    <script src="js/comun.js?v=6" defer></script>
-    <script src="js/inicio.js?v=6" defer></script>
+    <script src="js/comun.js?v=7" defer></script>
+    <script src="js/pwa.js?v=1" defer></script>
+    <script src="js/inicio.js?v=7" defer></script>
 </body>
 </html>
