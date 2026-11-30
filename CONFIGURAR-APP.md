@@ -10,19 +10,17 @@ La página ya funciona como app instalable (PWA). Para que las clientas puedan c
 | Base de datos (sellos, visitas) | Cloud Firestore | Spark (gratis): 50.000 lecturas y 20.000 escrituras por día |
 | Avisos programados (20 y 25 días) | GitHub Actions, una vez por día | Gratis (en repos privados hay 2.000 min/mes y esto usa ~1 por día) |
 | Notificaciones push | Web Push estándar (claves VAPID) | Gratis |
-| Hosting con HTTPS (obligatorio para PWA) | GitHub Pages | Gratis |
+| Hosting con HTTPS (obligatorio para PWA) | Vercel (el que ya usás) | Gratis |
 
 No usamos Supabase (para no llenar tu cuenta). Firebase tiene funciones programadas, pero solo en el plan pago (Blaze), así que el "reloj" de los avisos lo corre GitHub Actions gratis.
 
 ---
 
-## Paso 1 · Publicar el sitio con HTTPS (GitHub Pages)
+## Paso 1 · Sitio publicado con HTTPS
 
-Si ya lo tenés publicado en otro lado con `https://`, saltá este paso.
+El sitio ya está en **Vercel**, que da HTTPS solo: no hay que cambiar nada. Cuando se mergee este PR, Vercel publica la versión nueva como siempre.
 
-1. En GitHub, abrí el repo **ClawsBby** › **Settings** › **Pages**.
-2. En *Build and deployment* elegí **Deploy from a branch**, rama **main**, carpeta **/ (root)** y guardá.
-3. En un par de minutos queda en `https://dylanandrada12.github.io/ClawsBby/`.
+Anotá el dominio con el que entran las clientas (por ejemplo `claws-bby.vercel.app`, o tu dominio propio si conectaste uno). Lo vas a usar en el paso 3.
 
 ## Paso 2 · Crear el proyecto de Firebase
 
@@ -38,7 +36,7 @@ Si ya lo tenés publicado en otro lado con `https://`, saltá este paso.
 1. Menú izquierdo › **Compilación / Build** › **Authentication** › **Comenzar**.
 2. Pestaña **Método de acceso** › activá **Correo electrónico/contraseña**.
 3. Activá también **Google** (elegí tu email como correo de asistencia).
-4. Pestaña **Configuración** › **Dominios autorizados** › **Agregar dominio** › `dylanandrada12.github.io` (o tu dominio propio, si tenés).
+4. Pestaña **Configuración** › **Dominios autorizados** › **Agregar dominio** › tu dominio de Vercel (ej. `claws-bby.vercel.app`, sin `https://`). Si además tenés dominio propio, agregalo también.
 
 ## Paso 4 · Crear la base de datos y sus reglas
 
