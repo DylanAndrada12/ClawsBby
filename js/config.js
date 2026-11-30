@@ -8,12 +8,12 @@
 window.CLAWS_CONFIG = {
     // Firebase › Configuración del proyecto › Tus apps › SDK setup and configuration
     firebase: {
-        apiKey: "PEGAR_API_KEY",
-        authDomain: "PEGAR_PROYECTO.firebaseapp.com",
-        projectId: "PEGAR_PROYECTO",
-        storageBucket: "PEGAR_PROYECTO.appspot.com",
-        messagingSenderId: "PEGAR_SENDER_ID",
-        appId: "PEGAR_APP_ID",
+        apiKey: "AIzaSyDOkHF4q_EyGi9GGHXdK6WH7iHs3l7SMcA",
+        authDomain: "claws-bby.firebaseapp.com",
+        projectId: "claws-bby",
+        storageBucket: "claws-bby.firebasestorage.app",
+        messagingSenderId: "903920549650",
+        appId: "1:903920549650:web:3e1b1f4ab0ced6814efdcb",
     },
 
     // Clave PÚBLICA de notificaciones (VAPID). La privada va SOLO en los secrets de GitHub.
