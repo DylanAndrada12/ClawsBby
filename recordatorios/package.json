@@ -1,0 +1,13 @@
+{
+  "name": "claws-recordatorios",
+  "private": true,
+  "type": "module",
+  "description": "Manda los avisos de los 20 y 25 días a las clientas de Claws Bby (lo corre GitHub Actions una vez por día).",
+  "scripts": {
+    "enviar": "node enviar.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "web-push": "^3.6.7"
+  }
+}

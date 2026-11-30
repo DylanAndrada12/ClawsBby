@@ -1,0 +1,24 @@
+{
+    "name": "Claws Bby · Manicuría a tu gusto",
+    "short_name": "Claws Bby",
+    "description": "Tu tarjeta de sellos, turnos y trabajos de Claws Bby en Villa Fiorito.",
+    "lang": "es-AR",
+    "id": "./",
+    "start_url": "./mi-tarjeta.html?origen=app",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#1e1418",
+    "theme_color": "#1e1418",
+    "categories": ["beauty", "lifestyle"],
+    "icons": [
+        { "src": "imagenes/app/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "imagenes/app/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+        { "src": "imagenes/app/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ],
+    "shortcuts": [
+        { "name": "Mi tarjeta de sellos", "url": "./mi-tarjeta.html", "icons": [{ "src": "imagenes/app/icono-192.png", "sizes": "192x192" }] },
+        { "name": "Reservar turno", "url": "./registrar-turno.html", "icons": [{ "src": "imagenes/app/icono-192.png", "sizes": "192x192" }] },
+        { "name": "Ver trabajos", "url": "./trabajos.html", "icons": [{ "src": "imagenes/app/icono-192.png", "sizes": "192x192" }] }
+    ]
+}

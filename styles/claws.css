@@ -498,7 +498,8 @@ body.intro-activa .pista { opacity: 0; transform: translateY(24px); }
     -webkit-user-select: none;
 }
 
-.escena3d:active { cursor: grabbing; }
+.escena3d:active,
+.escena3d.arrastrando { cursor: grabbing; }
 
 /* Carrusel 3D de fotos */
 .escena3d { display: grid; place-items: center; }

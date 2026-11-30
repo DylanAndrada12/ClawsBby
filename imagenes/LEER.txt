@@ -1,12 +1,16 @@
 Colocá acá las imágenes de la página.
 
 Páginas:
-- index.html            -> intro + catálogo 3D con las fotos reales (girá con la rueda o deslizando)
+- index.html            -> intro + catálogo 3D con las fotos reales (se gira arrastrando con el mouse o deslizando con el dedo)
 - trabajos.html         -> galería de fotos reales
 - servicios.html        -> precios
 - sobre-mi.html         -> sobre Evi
 - contacto.html         -> redes + mapa 3D (coordenadas en js/mapa.js, constante UBICACION)
 - registrar-turno.html  -> arma el mensaje y abre WhatsApp
+- mi-tarjeta.html       -> cuenta de la clienta + tarjeta de sellos con QR (app)
+- admin.html            -> "Modo Evi": escanear QR y pintar sellos
+
+Para activar la app (cuentas, sellos y avisos) seguí CONFIGURAR-APP.md.
 
 Para agregar una foto nueva a la galería:
 1. Guardala en esta carpeta.

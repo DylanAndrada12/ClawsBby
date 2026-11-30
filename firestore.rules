@@ -1,0 +1,56 @@
+rules_version = '2';
+
+// Claws Bby · Reglas de seguridad de Firestore
+// Copiá TODO este archivo en Firebase › Firestore Database › Reglas › Publicar.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function logueada() { return request.auth != null; }
+    function esDuena(uid) { return logueada() && request.auth.uid == uid; }
+    function esAdmin() {
+      return logueada() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Administradoras: se cargan a mano desde la consola de Firebase
+    match /admins/{uid} {
+      allow read: if esDuena(uid);
+      allow write: if false;
+    }
+
+    match /clientas/{uid} {
+      allow read: if esDuena(uid) || esAdmin();
+
+      // La clienta crea su ficha en blanco (sin sellos regalados)
+      allow create: if esDuena(uid)
+        && request.resource.data.keys().hasOnly(['nombre', 'email', 'telefono', 'sellos', 'ultimaVisita', 'aviso20', 'aviso25', 'premiosCanjeados', 'creada'])
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() > 0 && request.resource.data.nombre.size() <= 60
+        && request.resource.data.sellos == 0
+        && request.resource.data.ultimaVisita == null
+        && request.resource.data.premiosCanjeados == 0;
+
+      // La clienta solo puede cambiar su nombre y teléfono.
+      // Los sellos los pinta únicamente la administradora (máximo 10 por tarjeta).
+      allow update: if
+        (esDuena(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nombre', 'telefono']))
+        || (esAdmin()
+            && request.resource.data.sellos is int
+            && request.resource.data.sellos >= 0
+            && request.resource.data.sellos <= 10);
+
+      allow delete: if false;
+
+      // Dispositivos donde la clienta activó los avisos
+      match /suscripciones/{id} {
+        allow read, write: if esDuena(uid);
+      }
+
+      // Historial de sellos y canjes
+      match /visitas/{id} {
+        allow read: if esDuena(uid) || esAdmin();
+        allow create: if esAdmin();
+        allow update, delete: if false;
+      }
+    }
+  }
+}

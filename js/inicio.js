@@ -1,5 +1,6 @@
 /* Claws Bby · Inicio: intro animada + catálogo 3D de fotos
-   Gira con la rueda del mouse (desktop) y deslizando de costado (celular). */
+   Gira arrastrando con click (desktop) y deslizando de costado (celular).
+   La rueda del mouse ya no lo mueve: scrollea la página normal. */
 (() => {
     "use strict";
 
@@ -94,24 +95,17 @@
         pista.classList.add("oculta");
     };
 
-    /* ---------- Rueda del mouse: gira sin mover la página ---------- */
-    let ajusteTimer;
-    zona.addEventListener("wheel", (e) => {
-        e.preventDefault();
-        ocultarPista();
-        const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-        objetivo += clamp(d, -120, 120) * 0.008;
-        clearTimeout(ajusteTimer);
-        ajusteTimer = setTimeout(ajustar, 180);
-    }, { passive: false });
-
-    /* ---------- Arrastre / swipe horizontal ---------- */
+    /* ---------- Arrastre con click / swipe horizontal ---------- */
     let arrastre = null;
     let recienArrastrado = false;
 
     zona.addEventListener("pointerdown", (e) => {
         if (e.button !== 0) return;
-        arrastre = { x: e.clientX, y: e.clientY, inicio: objetivo, ultimoX: e.clientX, t: performance.now(), vel: 0, horizontal: null, movio: false, id: e.pointerId };
+        // Con mouse cualquier arrastre gira el catálogo; con el dedo solo el gesto horizontal
+        // (así el deslizamiento vertical sigue scrolleando la página).
+        const esMouse = e.pointerType === "mouse";
+        arrastre = { x: e.clientX, y: e.clientY, inicio: objetivo, ultimoX: e.clientX, t: performance.now(), vel: 0, horizontal: esMouse ? true : null, movio: false, id: e.pointerId };
+        if (esMouse) e.preventDefault(); // evita seleccionar texto mientras se arrastra
     });
 
     zona.addEventListener("pointermove", (e) => {
@@ -123,6 +117,11 @@
             if (arrastre.horizontal) zona.setPointerCapture(e.pointerId);
         }
         if (!arrastre.horizontal) return;
+        if (!arrastre.movio) {
+            if (Math.abs(dx) < 4) return; // un click quieto sigue abriendo la foto
+            zona.setPointerCapture(e.pointerId);
+            zona.classList.add("arrastrando");
+        }
         arrastre.movio = true;
         ocultarPista();
         const ahora = performance.now();
@@ -140,6 +139,7 @@
             setTimeout(() => { recienArrastrado = false; }, 60);
         }
         arrastre = null;
+        zona.classList.remove("arrastrando");
     };
     zona.addEventListener("pointerup", soltar);
     zona.addEventListener("pointercancel", soltar);
