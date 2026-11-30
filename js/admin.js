@@ -24,6 +24,32 @@ const bloquear = (titulo, texto) => {
 };
 
 const hace = (dias) => (dias === 0 ? "hoy" : dias === 1 ? "hace 1 día" : `hace ${dias} días`);
+/* ---------- Aviso por WhatsApp (llega aunque no tenga la app) ---------- */
+const MENSAJE_20 = (n) => `¡Hola ${n}! 💅 Pasaron 20 días desde tu último turno en Claws Bby y ya se debe notar el crecimiento. Cuando quieras, avisame y te reservo un turno ♡`;
+const MENSAJE_25 = (n) => `¡Hola ${n}! ⏰ Ya van 25 días desde tu último turno: el crecimiento se nota y el esmalte puede empezar a levantarse. ¿Te reservo un turno esta semana para cuidar tu diseño? ♡`;
+const MENSAJE_GENERAL = (n) => `¡Hola ${n}! Te escribo de Claws Bby 💅`;
+
+/** Pasa el teléfono a formato internacional de Argentina (549 + área + número). */
+const telefonoWhatsApp = (tel) => {
+    let d = String(tel || "").replace(/\D/g, "");
+    if (!d) return "";
+    if (d.startsWith("54")) d = d.slice(2);
+    if (d.startsWith("9")) d = d.slice(1);
+    if (d.startsWith("0")) d = d.slice(1);
+    if (d.length === 10 && d.startsWith("15")) d = `11${d.slice(2)}`; // "15 xxxx xxxx" sin característica: se asume AMBA
+    d = d.replace(/^(\d{2,4}?)15(\d{6,8})$/, (m, area, num) => (area.length + num.length === 10 ? area + num : m));
+    return d.length >= 8 ? `549${d}` : "";
+};
+
+const linkWhatsApp = (c) => {
+    const tel = telefonoWhatsApp(c.telefono);
+    if (!tel) return "";
+    const nombre = (c.nombre || "").split(" ")[0] || "linda";
+    const dias = diasDesde(c.ultimaVisita);
+    const texto = dias >= 25 ? MENSAJE_25(nombre) : dias >= 20 ? MENSAJE_20(nombre) : MENSAJE_GENERAL(nombre);
+    return `https://wa.me/${tel}?text=${encodeURIComponent(texto)}`;
+};
+
 const HORAS_MINIMAS = 6; // si se escanea de nuevo antes de esto, avisa antes de sumar
 
 const iniciarPanel = (nube) => {
@@ -55,6 +81,13 @@ const iniciarPanel = (nube) => {
                 alerta.textContent = `Ojo: ya le sumaste un sello ${horas < 1 ? "hace menos de una hora" : `hace ${Math.floor(horas)} h`}. ¿Seguro que es otra visita?`;
                 accion.textContent = `Sí, pintar igual la uña ${sellos + 1}`;
             }
+        }
+        const wa = $("#res-whatsapp");
+        const link = linkWhatsApp(c);
+        wa.hidden = !link;
+        if (link) {
+            wa.href = link;
+            $("span", wa).textContent = dias >= 25 ? "Avisar por WhatsApp (25 días)" : dias >= 20 ? "Avisar por WhatsApp (20 días)" : "Escribirle por WhatsApp";
         }
         $("#resultado").hidden = false;
         $("#resultado").scrollIntoView({ behavior: "smooth", block: "nearest" });

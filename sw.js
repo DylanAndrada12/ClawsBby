@@ -2,7 +2,7 @@
    - Guarda la app para que abra rápido y sin conexión.
    - Muestra los recordatorios (push) de los 20 y 25 días.
    Cuando cambies archivos del sitio, subí el número de VERSION. */
-const VERSION = "claws-v1";
+const VERSION = "claws-v2";
 const CACHE = `${VERSION}-app`;
 const CACHE_EXTERNO = `${VERSION}-externo`;
 
